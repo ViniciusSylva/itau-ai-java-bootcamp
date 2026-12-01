@@ -15,25 +15,18 @@ public class Operations {
     public void consultarSaldo() {
         System.out.printf("O saldo da conta é de: R$ %.2f%n", account.getSaldo());
     }
-
+    
     public void depositarDinheiro(float valor) {
-        throw new UnsupportedOperationException("Depósito ainda não implementado.");
+        account.depositarDinheiro(valor);
     }
 
-    public float consultarCredito() {
-        throw new UnsupportedOperationException("Consulta de crédito ainda não implementada.");
-    }
-
-    public void setValorConta(float valor) {
-        throw new UnsupportedOperationException("A alteração do saldo ainda não foi implementada.");
+    public void consultarCredito() {
+        account.consultarCredito(account.getSaldo());
     }
 
     public void pagarBoleto(float valor) {
-        throw new UnsupportedOperationException("Pagamento de boleto ainda não implementado.");
-    }
-
-    public void criarConta() {
-        throw new UnsupportedOperationException("Criação de conta ainda não implementada.");
+        account.sacarDinheiro(valor);
+        System.out.printf("Boleto de R$ %.2f pago com sucesso. Saldo atual: R$ %.2f%n", valor, account.getSaldo());
     }
 
 }
